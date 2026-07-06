@@ -1,0 +1,1173 @@
+/* ===================================================
+   LUMIÈRE BEAUTY STORE — style.css
+   Palette: blush pink, cream, warm white, soft beige
+   =================================================== */
+
+/* ============================================================
+   [1] DESIGN TOKENS — UBAH DI SINI UNTUK GANTI TEMA WARNA
+   ────────────────────────────────────────────────────────────
+   Semua warna, font, shadow, dan radius terpusat di :root.
+   Ubah nilai variabel di sini → seluruh halaman ikut berubah.
+
+   WARNA UTAMA:
+   --pink        : warna pink muda (background blob hero, hover item)
+   --pink-dark   : pink sedang (hover border, label kategori)
+   --pink-deep   : pink tua/aksen utama (tombol, harga, aktif nav)
+                   → ganti ini untuk mengubah warna dominan situs
+
+   WARNA LATAR:
+   --cream       : background halaman utama
+   --beige       : border, divider, latar input
+   --beige-mid   : border lebih gelap, hover beige
+   --white       : kartu produk, modal, sidebar
+
+   WARNA TEKS:
+   --text-dark   : teks utama (judul, heading)
+   --text-mid    : teks paragraf, label
+   --text-light  : teks sekunder, placeholder, rating
+
+   TIPOGRAFI:
+   --ff-display  : font serif untuk judul & harga (Cormorant Garamond)
+   --ff-body     : font sans-serif untuk body (Jost)
+   → Ganti nama font di sini DAN di tag <link> Google Fonts di index.php
+
+   BORDER RADIUS:
+   --radius-sm   : input, toast (8px)
+   --radius-md   : kartu produk, modal (16px)
+   --radius-lg   : gambar hero (32px)
+
+   SHADOW:
+   --shadow-sm/md/lg : bayangan bertingkat, warna dari --pink-deep
+   → Ubah rgba() di sini jika mengganti warna aksen utama
+
+   TRANSISI:
+   --transition  : durasi & easing semua animasi hover
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* — Warna aksen utama — */
+  --pink:       #f2c4c4; /* pink muda → latar blob, hover ringan        */
+  --pink-dark:  #d4908e; /* pink sedang → border hover, label kategori   */
+  --pink-deep:  #b86e6c; /* pink tua → tombol, harga, garis aktif nav    */
+
+  /* — Warna latar halaman — */
+  --cream:      #fdf6f0; /* background body & section                     */
+  --beige:      #ede1d6; /* border kartu, input, divider                  */
+  --beige-mid:  #d9c9bb; /* border lebih gelap, scrollbar, hover beige    */
+  --white:      #ffffff; /* latar kartu, modal, navbar                    */
+
+  /* — Warna teks — */
+  --text-dark:  #2d1f1a; /* teks heading & body utama                     */
+  --text-mid:   #6b4f48; /* paragraf, label form, deskripsi               */
+  --text-light: #a38880; /* teks sekunder, placeholder, rating             */
+
+  /* — Tipografi — */
+  --ff-display: 'Cormorant Garamond', Georgia, serif; /* judul & harga   */
+  --ff-body:    'Jost', system-ui, sans-serif;        /* body & UI       */
+
+  /* — Border radius — */
+  --radius-sm:  8px;  /* input, toast, badge kecil                        */
+  --radius-md:  16px; /* kartu produk, modal, review card                 */
+  --radius-lg:  32px; /* gambar hero                                      */
+
+  /* — Shadow (warna ikut --pink-deep jika diubah) — */
+  --shadow-sm:  0 2px 12px rgba(180,120,110,.10);
+  --shadow-md:  0 8px 32px rgba(180,120,110,.15);
+  --shadow-lg:  0 20px 60px rgba(180,120,110,.18);
+
+  /* — Animasi & transisi — */
+  --transition: .28s cubic-bezier(.4,0,.2,1); /* durasi semua hover/animasi */
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--ff-body);
+  background: var(--cream); /* ← warna background seluruh halaman */
+  color: var(--text-dark);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* ============================================================
+   [2] TIPOGRAFI
+   ────────────────────────────────────────────────────────────
+   Ukuran font heading menggunakan clamp() = responsif otomatis.
+   Format: clamp(minimum, ideal-viewport, maksimum)
+   → Ubah angka pertama & ketiga untuk batas ukuran font di mobile/desktop
+   ============================================================ */
+h1, h2, h3, h4 { font-family: var(--ff-display); font-weight: 400; line-height: 1.18; }
+h1 { font-size: clamp(3rem, 7vw, 5.5rem);  /* hero title                 */ }
+h2 { font-size: clamp(2rem, 4vw, 3.2rem);  /* section title              */ }
+em { font-style: italic; color: var(--pink-deep); /* teks miring berwarna aksen */ }
+
+/* ============================================================
+   [3] SECTION WRAPPER
+   ────────────────────────────────────────────────────────────
+   padding: jarak atas-bawah section. Ubah 100px untuk lebih/kurang spasi.
+   max-width: lebar maksimum konten. Ubah 1200px untuk lebih lebar/sempit.
+   ============================================================ */
+.section {
+  max-width: 1200px; /* ← lebar konten maksimum */
+  margin: 0 auto;
+  padding: 100px 24px; /* ← 100px atas-bawah, 24px kiri-kanan */
+}
+
+/* Label kecil di atas judul section ("Koleksi Kami", dll.) */
+.section-eyebrow {
+  display: block;
+  font-family: var(--ff-body);
+  font-size: .7rem;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--pink-deep); /* ← warna label eyebrow */
+  margin-bottom: 12px;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto 56px;
+}
+.section-title { margin-bottom: 14px; }
+.section-sub { color: var(--text-mid); font-size: .95rem; }
+
+/* ============================================================
+   [4] TOMBOL (BUTTON)
+   ────────────────────────────────────────────────────────────
+   .btn-primary → tombol utama (isi penuh, warna aksen)
+     background  : ubah var(--pink-deep) untuk warna tombol
+     :hover      : ubah var(--text-dark) untuk warna hover
+     box-shadow  : ubah rgba() untuk warna glow tombol
+
+   .btn-ghost → tombol outline transparan
+     border      : ubah var(--beige-mid) untuk warna border default
+     :hover      : ubah var(--pink-deep) untuk warna hover
+
+   border-radius: 60px = pill shape. Kurangi untuk lebih kotak.
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;      /* ← ukuran padding tombol */
+  border-radius: 60px;     /* ← bentuk tombol: 60px = pill, 8px = kotak */
+  font-family: var(--ff-body);
+  font-size: .85rem;
+  font-weight: 500;
+  letter-spacing: .06em;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition);
+}
+.btn-primary {
+  background: var(--pink-deep); /* ← warna latar tombol utama */
+  color: var(--white);
+  box-shadow: 0 4px 20px rgba(184,110,108,.35); /* ← glow tombol, ubah rgba jika ganti warna */
+}
+.btn-primary:hover {
+  background: var(--text-dark); /* ← warna tombol saat hover */
+  box-shadow: 0 6px 28px rgba(45,31,26,.25);
+  transform: translateY(-2px); /* ← efek angkat saat hover, hapus baris ini untuk nonaktifkan */
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--text-dark);
+  border: 1.5px solid var(--beige-mid); /* ← warna border tombol ghost */
+}
+.btn-ghost:hover { border-color: var(--pink-deep); color: var(--pink-deep); }
+.btn-full { width: 100%; justify-content: center; }
+
+/* ============================================================
+   [5] NAVBAR
+   ────────────────────────────────────────────────────────────
+   background navbar pakai rgba() agar semi-transparan + blur.
+   Format: rgba(R, G, B, opacity) — nilai RGB = warna --cream (#fdf6f0).
+   .88 = 88% opasitas. Turunkan untuk lebih transparan.
+
+   backdrop-filter: blur(16px) → efek frosted glass.
+   Ubah angka pixel untuk lebih/kurang blur.
+
+   .navbar.scrolled → tampilan saat halaman di-scroll:
+     border-bottom & box-shadow muncul saat user scroll ke bawah.
+   ============================================================ */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: rgba(253,246,240,.88); /* ← warna & opasitas navbar (RGB dari --cream) */
+  backdrop-filter: blur(16px);       /* ← kekuatan blur frosted glass */
+  border-bottom: 1px solid transparent;
+  transition: var(--transition);
+}
+/* Tampilan navbar setelah di-scroll */
+.navbar.scrolled {
+  border-bottom-color: var(--beige); /* ← warna garis bawah navbar saat scroll */
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 70px; /* ← tinggi navbar, ubah untuk lebih tinggi/pendek */
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Logo teks di navbar */
+.nav-logo {
+  font-family: var(--ff-display);
+  font-size: 1.8rem;   /* ← ukuran logo navbar */
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--text-dark); /* ← warna teks logo */
+  flex-shrink: 0;
+}
+
+.nav-links { display: flex; gap: 32px; margin-left: auto; }
+
+/* Link navigasi */
+.nav-link {
+  font-size: .82rem;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text-mid);  /* ← warna link nav default */
+  position: relative;
+  transition: var(--transition);
+}
+/* Garis bawah animasi saat hover/aktif */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0;
+  width: 0; height: 1.5px;
+  background: var(--pink-deep); /* ← warna garis bawah nav link aktif */
+  transition: var(--transition);
+}
+.nav-link:hover, .nav-link.active { color: var(--text-dark); }
+.nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+.nav-actions { display: flex; align-items: center; gap: 12px; margin-left: 24px; }
+
+/* Tombol ikon search & cart */
+.search-toggle, .cart-btn {
+  background: none; border: none; cursor: pointer;
+  padding: 8px;
+  color: var(--text-mid);
+  border-radius: 50%;
+  transition: var(--transition);
+  position: relative;
+}
+.search-toggle:hover, .cart-btn:hover {
+  color: var(--pink-deep);   /* ← warna ikon saat hover */
+  background: var(--beige);  /* ← background ikon saat hover */
+}
+
+/* Badge angka di ikon cart */
+.cart-count {
+  position: absolute;
+  top: 2px; right: 2px;
+  background: var(--pink-deep); /* ← warna badge cart */
+  color: #fff;
+  font-size: .6rem;
+  font-weight: 600;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0;
+  transform: scale(.6);
+  transition: var(--transition);
+}
+.cart-count.visible { opacity: 1; transform: scale(1); }
+
+/* Hamburger menu (mobile) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none; border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+.hamburger span {
+  display: block;
+  width: 22px; height: 1.5px;
+  background: var(--text-dark); /* ← warna garis hamburger */
+  transition: var(--transition);
+}
+
+/* Search bar dropdown */
+.search-bar {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .35s ease, padding .35s ease;
+  border-top: 1px solid transparent;
+}
+.search-bar.open {
+  max-height: 80px;
+  padding: 12px 0;
+  border-top-color: var(--beige); /* ← warna garis atas search bar */
+}
+.search-inner {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--white);        /* ← background kotak search */
+  border: 1.5px solid var(--beige); /* ← border kotak search */
+  border-radius: 60px;
+  padding: 10px 20px;
+}
+.search-inner svg { color: var(--text-light); flex-shrink: 0; }
+.search-inner input {
+  flex: 1; border: none; outline: none;
+  background: transparent;
+  font-family: var(--ff-body);
+  font-size: .9rem;
+  color: var(--text-dark);
+}
+#searchClose { background: none; border: none; cursor: pointer; color: var(--text-light); font-size: .9rem; }
+
+/* ============================================================
+   [6] HERO SECTION
+   ────────────────────────────────────────────────────────────
+   min-height: 100svh = hero selalu setinggi viewport.
+   grid-template-columns: 1fr 1fr = dua kolom seimbang.
+
+   .hero-blob → bulatan gradasi blur di belakang foto hero:
+     background  : ubah var(--pink) & var(--beige) untuk warna blob
+     opacity     : ubah .55 untuk lebih/kurang terlihat
+     filter:blur : ubah 30px untuk lebih/kurang kabur
+     animation   : blobPulse = animasi mengembang/mengecil perlahan
+
+   .hero-img-wrap → bingkai foto hero kanan:
+     width/height  : ukuran bingkai foto
+     border-radius : var(--radius-lg) = sudut sangat membulat
+
+   .hero-eyebrow → label kecil "New Arrivals 2025":
+     background    : rgba() pink transparan di belakang teks
+   ============================================================ */
+.hero {
+  min-height: 100svh;   /* ← tinggi hero = tinggi layar */
+  padding: 0 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* ← rasio kolom kiri:kanan hero */
+  align-items: center;
+  gap: 60px;
+  padding-top: 100px;
+  position: relative;
+}
+
+/* Label kecil di atas judul hero */
+.hero-eyebrow {
+  display: inline-block;
+  font-size: .7rem;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--pink-deep);                    /* ← warna teks label */
+  background: rgba(242,196,196,.25);          /* ← background label (RGB dari --pink) */
+  padding: 6px 16px;
+  border-radius: 40px;
+  margin-bottom: 20px;
+}
+.hero-title { margin-bottom: 20px; }
+.hero-sub { font-size: 1rem; color: var(--text-mid); max-width: 440px; margin-bottom: 36px; }
+.hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+
+/* Kolom visual kanan hero */
+.hero-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Blob gradasi di belakang foto */
+.hero-blob {
+  position: absolute;
+  width: 420px; height: 420px; /* ← ukuran blob, sesuaikan dengan foto */
+  background: radial-gradient(
+    circle,
+    var(--pink) 0%,      /* ← warna tengah blob */
+    var(--beige) 60%,    /* ← warna luar blob */
+    transparent 80%
+  );
+  border-radius: 50%;
+  opacity: .55;          /* ← opasitas blob: 0=invisible, 1=solid */
+  filter: blur(30px);    /* ← kekuatan blur blob */
+  animation: blobPulse 6s ease-in-out infinite; /* ← durasi animasi blob */
+}
+@keyframes blobPulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.08); } /* ← seberapa besar blob mengembang */
+}
+
+/* Bingkai foto hero */
+.hero-img-wrap {
+  position: relative;
+  z-index: 1;
+  width: 380px; height: 460px; /* ← ukuran foto hero */
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.hero-img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Badge "4.9★ Disukai 12k+" */
+.hero-badge {
+  position: absolute;
+  bottom: 30px; left: -20px; /* ← posisi badge: bottom/left dari bingkai foto */
+  z-index: 2;
+  background: var(--white); /* ← background badge */
+  border-radius: var(--radius-md);
+  padding: 14px 20px;
+  box-shadow: var(--shadow-md);
+  display: flex; flex-direction: column; gap: 2px;
+}
+.badge-num {
+  font-family: var(--ff-display);
+  font-size: 1.4rem;
+  color: var(--pink-deep); /* ← warna angka rating di badge */
+  font-weight: 600;
+}
+.badge-label { font-size: .72rem; color: var(--text-light); }
+
+/* Indikator scroll bawah hero */
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 32px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-size: .65rem; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--text-light); /* ← warna teks "scroll" */
+}
+.scroll-line {
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--pink-deep), transparent); /* ← gradasi garis scroll */
+  animation: scrollDrop 2s ease-in-out infinite;
+}
+@keyframes scrollDrop {
+  0%   { opacity: 0; transform: scaleY(0); transform-origin: top; }
+  50%  { opacity: 1; transform: scaleY(1); }
+  100% { opacity: 0; transform: scaleY(1); transform-origin: bottom; }
+}
+
+/* ============================================================
+   [7] FEATURE STRIP (bar 4 keunggulan di bawah hero)
+   ────────────────────────────────────────────────────────────
+   background : ubah var(--white) untuk warna latar strip
+   border-top/bottom : garis pemisah atas & bawah strip
+   .feature-item svg : ubah var(--pink-deep) untuk warna ikon
+   ============================================================ */
+.feature-strip {
+  background: var(--white);                /* ← latar strip keunggulan */
+  border-top: 1px solid var(--beige);
+  border-bottom: 1px solid var(--beige);
+  padding: 28px 24px;
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 0;
+}
+.feature-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 32px;
+  font-size: .8rem; font-weight: 500;
+  color: var(--text-mid);
+  letter-spacing: .04em;
+  border-right: 1px solid var(--beige); /* ← pemisah antar item */
+}
+.feature-item:last-child { border-right: none; }
+.feature-item svg { color: var(--pink-deep); flex-shrink: 0; } /* ← warna ikon fitur */
+
+/* ============================================================
+   [8] SECTION PRODUK — FILTER & GRID
+   ────────────────────────────────────────────────────────────
+   .filter-btn.active → tampilan tombol filter yang sedang aktif:
+     background    : ubah var(--pink-deep) untuk warna aktif
+     border-radius : 60px = pill. Kurangi untuk lebih kotak.
+
+   .product-grid → grid kartu produk:
+     minmax(260px, 1fr) : lebar minimum kartu. Ubah 260px.
+     gap : jarak antar kartu
+   ============================================================ */
+.filter-bar { display: flex; gap: 10px; justify-content: center; margin-bottom: 48px; }
+.filter-btn {
+  padding: 9px 24px;
+  border-radius: 60px;
+  border: 1.5px solid var(--beige);   /* ← border tombol filter default */
+  background: transparent;
+  font-family: var(--ff-body); font-size: .8rem; font-weight: 500;
+  letter-spacing: .06em; cursor: pointer;
+  color: var(--text-mid);             /* ← warna teks tombol filter default */
+  transition: var(--transition);
+}
+.filter-btn:hover { border-color: var(--pink-dark); color: var(--pink-deep); }
+.filter-btn.active {
+  background: var(--pink-deep); /* ← latar tombol filter aktif */
+  color: var(--white);
+  border-color: var(--pink-deep);
+}
+
+/* Grid kartu produk */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); /* ← lebar minimum kartu */
+  gap: 28px; /* ← jarak antar kartu */
+}
+
+/* ============================================================
+   [9] KARTU PRODUK (PRODUCT CARD)
+   ────────────────────────────────────────────────────────────
+   Hover kartu:
+     transform: translateY(-6px) = kartu terangkat 6px saat hover
+     box-shadow: var(--shadow-lg) = bayangan lebih dalam saat hover
+     border-color: var(--pink) = border berubah jadi pink muda
+
+   .product-img-wrap:
+     aspect-ratio: 1/1 = foto selalu kotak
+     background: var(--beige) = warna placeholder saat foto belum muat
+     object-position: center top = foto terpotong dari atas
+
+   Badge produk:
+     .badge-new  → background var(--pink-deep) = warna badge "New"
+     .badge-sale → background #c9a060 = warna badge "Sale" (emas)
+                   Ubah kode hex ini untuk ganti warna badge sale.
+
+   Rating bintang:
+     .stars → color: #e8a87c = warna bintang emas kemerahan
+               Ubah hex ini untuk ganti warna bintang.
+   ============================================================ */
+.product-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--beige);    /* ← border default kartu */
+  transition: var(--transition);
+  cursor: pointer;
+  display: flex; flex-direction: column;
+}
+.product-card:hover {
+  transform: translateY(-6px);       /* ← angkat kartu saat hover */
+  box-shadow: var(--shadow-lg);
+  border-color: var(--pink);         /* ← warna border saat hover */
+}
+
+/* Area gambar produk */
+.product-img-wrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;              /* ← rasio gambar: 1/1=kotak, 4/3=landscape, 3/4=portrait */
+  background: var(--beige);         /* ← warna placeholder saat gambar belum muat */
+}
+.product-img-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center top;      /* ← bagian gambar yang ditampilkan saat dipotong */
+  transition: transform .5s ease;
+}
+.product-card:hover .product-img-wrap img { transform: scale(1.06); } /* ← zoom foto saat hover */
+
+/* Badge (New / Sale) di pojok gambar */
+.product-badge {
+  position: absolute; top: 12px; left: 12px;
+  font-size: .65rem; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 40px;
+}
+.badge-new  { background: var(--pink-deep); color: var(--white); } /* ← warna badge NEW */
+.badge-sale { background: #c9a060; color: var(--white); }          /* ← warna badge SALE (emas) */
+
+/* Info teks di bawah gambar */
+.product-info { padding: 18px 20px 20px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.product-cat {
+  font-size: .65rem; font-weight: 500; letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--pink-dark); /* ← warna label kategori kartu */
+}
+.product-name { font-family: var(--ff-display); font-size: 1.15rem; color: var(--text-dark); line-height: 1.3; }
+.product-rating { display: flex; align-items: center; gap: 6px; font-size: .75rem; color: var(--text-light); }
+.stars { color: #e8a87c; letter-spacing: 1px; font-size: .8rem; } /* ← warna bintang rating */
+
+.product-price-row { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.product-price {
+  font-family: var(--ff-display); font-size: 1.3rem;
+  color: var(--text-dark); /* ← warna harga normal */
+  font-weight: 600;
+}
+.product-price-old { font-size: .85rem; color: var(--text-light); text-decoration: line-through; }
+
+/* Tombol aksi di kartu produk */
+.product-actions { display: flex; gap: 8px; margin-top: 12px; }
+.btn-cart {
+  flex: 1;
+  background: var(--pink-deep); /* ← warna tombol "Add to Cart" */
+  color: var(--white);
+  border: none; border-radius: 60px;
+  padding: 10px 16px;
+  font-family: var(--ff-body); font-size: .78rem; font-weight: 500;
+  cursor: pointer; transition: var(--transition);
+}
+.btn-cart:hover { background: var(--text-dark); } /* ← warna tombol cart saat hover */
+.btn-detail {
+  background: transparent;
+  border: 1.5px solid var(--beige); /* ← border tombol "View Details" */
+  border-radius: 60px;
+  padding: 10px 14px;
+  font-family: var(--ff-body); font-size: .78rem;
+  cursor: pointer; color: var(--text-mid);
+  transition: var(--transition);
+}
+.btn-detail:hover { border-color: var(--pink-deep); color: var(--pink-deep); }
+
+/* State loading & tidak ditemukan */
+.loading-state {
+  grid-column: 1 / -1; text-align: center; padding: 64px 24px;
+  color: var(--text-light);
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+}
+.spinner {
+  width: 32px; height: 32px;
+  border: 2.5px solid var(--beige);
+  border-top-color: var(--pink-deep); /* ← warna spinner loading */
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.no-results { text-align: center; padding: 60px; color: var(--text-light); font-size: .95rem; grid-column: 1/-1; }
+
+/* ============================================================
+   [10] SECTION ABOUT
+   ────────────────────────────────────────────────────────────
+   background: var(--white) = latar section about lebih terang
+   .about-img-1 & .about-img-2 = dua foto bertumpuk:
+     Ubah width/height untuk mengubah ukuran relatif foto.
+   .stat-num: color var(--pink-deep) = warna angka statistik
+   ============================================================ */
+.about-section {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  background: var(--white); /* ← latar section about */
+  max-width: 100%;
+  padding-left: calc((100vw - 1200px)/2 + 24px);
+  padding-right: calc((100vw - 1200px)/2 + 24px);
+}
+.about-img-stack { position: relative; height: 520px; }
+.about-img { border-radius: var(--radius-md); object-fit: cover; }
+.about-img-1 {
+  width: 78%; height: 420px; /* ← ukuran foto besar (kiri atas) */
+  position: absolute; top: 0; left: 0;
+  box-shadow: var(--shadow-md);
+}
+.about-img-2 {
+  width: 50%; height: 260px; /* ← ukuran foto kecil (kanan bawah) */
+  position: absolute; bottom: 0; right: 0;
+  border: 4px solid var(--white); /* ← border putih sebagai frame foto kecil */
+  box-shadow: var(--shadow-md);
+}
+.about-text-col .section-title { margin-bottom: 20px; }
+.about-text-col p { color: var(--text-mid); font-size: .95rem; margin-bottom: 14px; }
+.about-stats { display: flex; gap: 40px; margin-top: 36px; padding-top: 32px; border-top: 1px solid var(--beige); }
+.stat { display: flex; flex-direction: column; gap: 2px; }
+.stat-num {
+  font-family: var(--ff-display); font-size: 2rem;
+  color: var(--pink-deep); /* ← warna angka statistik (50K+, 80+, 7+) */
+}
+.stat-label { font-size: .78rem; color: var(--text-light); letter-spacing: .05em; }
+
+/* ============================================================
+   [11] SECTION REVIEWS (TESTIMONI)
+   ────────────────────────────────────────────────────────────
+   background section: var(--cream) = sedikit berbeda dari about
+   .review-card--featured = kartu review unggulan (warna solid):
+     background: linear-gradient() → gradasi dari --pink-deep ke warna lebih terang
+     Ubah kedua warna di linear-gradient untuk mengubah warna kartu featured.
+     Angka derajat (135deg) = arah gradasi.
+
+   .review-stars: #e8a87c = warna bintang emas di review
+   ============================================================ */
+.reviews-section { background: var(--cream); } /* ← latar section reviews */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;
+}
+.review-card {
+  background: var(--white); border: 1px solid var(--beige);
+  border-radius: var(--radius-md); padding: 28px;
+  transition: var(--transition);
+}
+.review-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+
+/* Kartu review unggulan — gradasi warna */
+.review-card--featured {
+  background: linear-gradient(
+    135deg,            /* ← arah gradasi (0=bawah ke atas, 90=kiri ke kanan, 135=diagonal) */
+    var(--pink-deep) 0%, /* ← warna awal gradasi */
+    #c87f7d 100%       /* ← warna akhir gradasi (lebih terang/gelap dari --pink-deep) */
+  );
+  border-color: transparent;
+  color: var(--white);
+}
+.review-card--featured .review-stars { color: #ffe9a0; } /* ← warna bintang di kartu featured */
+.review-card--featured .review-text { color: rgba(255,255,255,.9); }
+.review-card--featured strong, .review-card--featured span { color: rgba(255,255,255,.8) !important; }
+
+.review-stars { font-size: 1rem; color: #e8a87c; margin-bottom: 14px; letter-spacing: 2px; } /* ← warna bintang review biasa */
+.review-text { font-size: .88rem; line-height: 1.7; color: var(--text-mid); margin-bottom: 20px; }
+.reviewer { display: flex; align-items: center; gap: 12px; }
+.reviewer-avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+.reviewer strong { display: block; font-size: .85rem; }
+.reviewer span { font-size: .72rem; color: var(--text-light); }
+
+/* ============================================================
+   [12] SECTION CONTACT
+   ────────────────────────────────────────────────────────────
+   .contact-item svg: warna ikon kontak (telepon, email, lokasi)
+   Input focus: border-color var(--pink-dark) + box-shadow
+   .form-success: background & border warna konfirmasi kirim pesan
+   ============================================================ */
+.contact-section { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.contact-left .section-title { margin-bottom: 28px; }
+.contact-info { display: flex; flex-direction: column; gap: 18px; }
+.contact-item {
+  display: flex; align-items: flex-start; gap: 14px;
+  font-size: .9rem; color: var(--text-mid);
+}
+.contact-item svg { color: var(--pink-deep); flex-shrink: 0; margin-top: 2px; } /* ← warna ikon kontak */
+
+.contact-form { display: flex; flex-direction: column; gap: 18px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-size: .75rem; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; color: var(--text-mid); }
+.form-group input, .form-group textarea {
+  border: 1.5px solid var(--beige); /* ← border input default */
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-family: var(--ff-body); font-size: .9rem;
+  color: var(--text-dark); background: var(--white);
+  transition: var(--transition); outline: none; resize: vertical;
+}
+.form-group input:focus, .form-group textarea:focus {
+  border-color: var(--pink-dark);                   /* ← border input saat fokus */
+  box-shadow: 0 0 0 3px rgba(212,144,142,.15);      /* ← glow input saat fokus (RGB dari --pink-dark) */
+}
+.form-success {
+  display: none;
+  background: rgba(212,144,142,.15); /* ← latar pesan sukses kirim */
+  border: 1px solid var(--pink);     /* ← border pesan sukses */
+  border-radius: var(--radius-sm);
+  padding: 14px 18px; font-size: .88rem;
+  color: var(--pink-deep);           /* ← warna teks pesan sukses */
+  text-align: center;
+}
+
+/* ============================================================
+   [13] FOOTER
+   ────────────────────────────────────────────────────────────
+   background: var(--text-dark) = footer gelap (coklat kehitaman)
+   → Ubah var(--text-dark) atau ganti dengan hex lain untuk warna footer
+
+   color: rgba(255,255,255,.7) = teks footer 70% putih
+   → Ubah angka .7 untuk lebih/kurang terang
+
+   .footer-socials a:hover = warna ikon sosial saat hover
+   .footer-links a:hover   = warna link footer saat hover
+   .footer-bottom          = warna teks copyright di paling bawah
+   ============================================================ */
+.footer {
+  background: var(--text-dark);         /* ← warna background footer */
+  color: rgba(255,255,255,.7);          /* ← warna teks footer (putih 70%) */
+  padding: 64px 24px 28px;
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr; /* ← rasio kolom footer */
+  gap: 48px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255,255,255,.08); /* ← garis pemisah atas copyright */
+}
+.footer-logo {
+  font-family: var(--ff-display); font-size: 2rem;
+  color: var(--white); /* ← warna logo di footer */
+  display: block; margin-bottom: 12px;
+}
+.footer-brand p { font-size: .85rem; line-height: 1.7; max-width: 260px; margin-bottom: 20px; }
+.footer-socials { display: flex; gap: 14px; }
+.footer-socials a {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.15); /* ← border lingkaran sosial media */
+  display: flex; align-items: center; justify-content: center;
+  font-size: .7rem; font-weight: 600;
+  color: rgba(255,255,255,.6);
+  transition: var(--transition);
+}
+.footer-socials a:hover {
+  border-color: var(--pink); /* ← warna border ikon sosial saat hover */
+  color: var(--pink);        /* ← warna ikon sosial saat hover */
+}
+.footer-links h4 {
+  font-family: var(--ff-body); font-size: .75rem; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--white); /* ← warna judul kolom link footer */
+  margin-bottom: 20px;
+}
+.footer-links ul { display: flex; flex-direction: column; gap: 10px; }
+.footer-links a { font-size: .85rem; transition: var(--transition); }
+.footer-links a:hover { color: var(--pink); } /* ← warna link footer saat hover */
+.footer-bottom {
+  max-width: 1200px; margin: 24px auto 0;
+  font-size: .78rem; text-align: center;
+  color: rgba(255,255,255,.3); /* ← warna teks copyright */
+}
+
+/* ============================================================
+   [14] TOAST NOTIFIKASI
+   ────────────────────────────────────────────────────────────
+   background: var(--text-dark) = warna default toast
+   .toast.show = saat toast muncul (opacity & posisi berubah)
+   → Untuk mengubah warna/posisi toast, edit di sini
+   ============================================================ */
+.toast {
+  position: fixed;
+  bottom: 32px; right: 32px; /* ← posisi toast: bottom-right layar */
+  z-index: 2000;
+  background: var(--text-dark); /* ← warna background toast notifikasi */
+  color: var(--white);
+  padding: 14px 24px;
+  border-radius: var(--radius-sm);
+  font-size: .85rem;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(20px); opacity: 0;
+  pointer-events: none; transition: var(--transition);
+  max-width: 320px;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* ============================================================
+   [15] MODAL DETAIL PRODUK
+   ────────────────────────────────────────────────────────────
+   .modal-overlay background: rgba() = warna backdrop gelap di belakang modal
+     Ubah angka terakhir (0.45) untuk lebih/kurang gelap.
+
+   .modal-close:hover background: ubah var(--pink) untuk warna hover tombol tutup
+
+   .modal-price: color var(--pink-deep) = warna harga di modal
+   ============================================================ */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 1500;
+  background: rgba(45,31,26,.45); /* ← warna & opasitas backdrop modal */
+  backdrop-filter: blur(4px);     /* ← blur di belakang modal */
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+  opacity: 0; pointer-events: none; transition: var(--transition);
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--white); /* ← warna background modal */
+  border-radius: var(--radius-md);
+  width: 100%; max-width: 720px; /* ← lebar maksimum modal */
+  max-height: 90vh; overflow-y: auto;
+  position: relative; transform: scale(.95); transition: var(--transition);
+}
+.modal-overlay.open .modal { transform: scale(1); }
+.modal-close {
+  position: absolute; top: 16px; right: 16px;
+  background: var(--beige); /* ← warna tombol tutup modal */
+  border: none; width: 36px; height: 36px;
+  border-radius: 50%; cursor: pointer; font-size: .9rem;
+  color: var(--text-mid); transition: var(--transition); z-index: 2;
+}
+.modal-close:hover { background: var(--pink); color: var(--white); } /* ← hover tombol tutup modal */
+.modal-body { display: grid; grid-template-columns: 1fr 1fr; }
+.modal-img { aspect-ratio: 1/1; object-fit: cover; border-radius: var(--radius-md) 0 0 var(--radius-md); }
+.modal-info { padding: 32px 28px; }
+.modal-cat { font-size: .65rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--pink-dark); margin-bottom: 8px; }
+.modal-name { font-family: var(--ff-display); font-size: 1.6rem; margin-bottom: 10px; }
+.modal-price {
+  font-family: var(--ff-display); font-size: 1.5rem;
+  color: var(--pink-deep); /* ← warna harga di modal detail */
+  margin-bottom: 14px;
+}
+.modal-desc { font-size: .88rem; color: var(--text-mid); line-height: 1.7; margin-bottom: 24px; }
+.modal-rating { font-size: .8rem; color: var(--text-light); margin-bottom: 20px; }
+
+/* ============================================================
+   [16] ANIMASI REVEAL (scroll reveal saat elemen muncul)
+   ────────────────────────────────────────────────────────────
+   Semua elemen dengan class .reveal mulai tidak terlihat.
+   Saat masuk viewport, class .visible ditambahkan via JS.
+   transition: ubah .7s untuk lebih cepat/lambat.
+   translateY(36px): jarak geser dari bawah. Kurangi untuk lebih halus.
+
+   CATATAN: .hero .reveal langsung visible tanpa tunggu scroll
+   karena hero selalu tampil pertama kali saat halaman dibuka.
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px); /* ← jarak geser reveal dari bawah */
+  transition: opacity .7s ease, transform .7s ease; /* ← durasi animasi muncul */
+}
+.reveal-right { transform: translateX(36px); } /* ← reveal dari kanan */
+.reveal.visible { opacity: 1; transform: translate(0); }
+
+/* ── Hero animation — pure CSS, tidak butuh JS ── */
+.hero-animate-left {
+  animation: heroFromLeft .8s ease .05s both;
+}
+.hero-animate-right {
+  animation: heroFromRight .9s ease .2s both;
+}
+@keyframes heroFromLeft {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes heroFromRight {
+  from { opacity: 0; transform: translateX(28px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ============================================================
+   [17] RESPONSIVE — BREAKPOINT
+   ────────────────────────────────────────────────────────────
+   Urutan breakpoint:
+   ≤1024px : about section padding menyesuaikan
+   ≤900px  : hero, about, contact → 1 kolom. Footer 2 kolom.
+   ≤768px  : navbar hamburger aktif, modal 1 kolom, form 1 kolom
+   ≤480px  : font lebih kecil, grid produk 2 kolom, footer 1 kolom
+
+   Tips mengubah responsive:
+   → Ubah angka grid-template-columns untuk mengatur jumlah kolom
+   → Ubah font-size untuk ukuran teks di layar kecil
+   → Ubah width/height hero-img-wrap untuk ukuran foto di mobile
+   ============================================================ */
+@media (max-width: 1024px) {
+  .about-section { padding-left: 24px; padding-right: 24px; }
+}
+
+@media (max-width: 900px) {
+  /* Hero jadi 1 kolom, teks rata tengah */
+  .hero { grid-template-columns: 1fr; text-align: center; padding-top: 120px; gap: 40px; }
+  .hero-sub { margin-left: auto; margin-right: auto; }
+  .hero-ctas { justify-content: center; }
+  .hero-scroll-hint { display: none; }
+  .hero-badge { left: 50%; transform: translateX(-50%); bottom: -20px; }
+  .hero-img-wrap { width: 300px; height: 360px; margin: 0 auto; } /* ← ukuran foto hero di tablet */
+
+  /* About jadi 1 kolom */
+  .about-section { grid-template-columns: 1fr; gap: 48px; }
+  .about-img-stack { height: 360px; }
+  .about-img-1 { width: 70%; height: 300px; }
+  .about-img-2 { width: 45%; height: 200px; }
+
+  .contact-section { grid-template-columns: 1fr; gap: 48px; }
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+
+@media (max-width: 768px) {
+  /* Navbar mobile */
+  .nav-links {
+    display: none; flex-direction: column;
+    position: absolute; top: 70px; left: 0; right: 0;
+    background: var(--cream); /* ← warna latar menu mobile */
+    padding: 20px 24px 28px;
+    border-bottom: 1px solid var(--beige);
+    gap: 20px;
+  }
+  .nav-links.open { display: flex; }
+  .hamburger { display: flex; }
+
+  .feature-strip { flex-direction: column; align-items: flex-start; padding: 20px 24px; }
+  .feature-item { border-right: none; padding: 8px 0; }
+
+  /* Modal di mobile: 1 kolom */
+  .modal-body { grid-template-columns: 1fr; }
+  .modal-img { border-radius: var(--radius-md) var(--radius-md) 0 0; width: 100%; }
+  .modal-info { padding: 24px 20px; }
+
+  .form-row { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 480px) {
+  .section { padding: 70px 16px; } /* ← padding section di hp kecil */
+  h1 { font-size: 2.6rem; } /* ← ukuran h1 di hp kecil */
+  h2 { font-size: 2rem; }   /* ← ukuran h2 di hp kecil */
+  .hero-img-wrap { width: 260px; height: 300px; } /* ← ukuran foto hero di hp kecil */
+  .product-grid { grid-template-columns: 1fr 1fr; gap: 14px; } /* ← 2 kolom produk di hp */
+  .product-actions { flex-direction: column; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .about-stats { flex-wrap: wrap; gap: 24px; }
+}
+
+/* ============================================================
+   [18] CART SIDEBAR
+   ────────────────────────────────────────────────────────────
+   .cart-overlay background: warna gelap di belakang sidebar
+   .cart-sidebar background: warna panel sidebar cart (--white)
+   .cart-sidebar max-width: lebar sidebar. Ubah 400px untuk lebih lebar/sempit.
+
+   .cart-header:
+     border-bottom: garis pemisah header cart
+
+   .cart-item img:
+     Thumbnail produk di cart: ubah width/height untuk ukuran foto
+
+   .cart-footer background: var(--cream) = latar area total & checkout
+
+   .cart-free-ship: banner "gratis ongkir" di footer cart
+     background & color: ubah untuk ganti warna banner
+   ============================================================ */
+
+/* Overlay gelap di belakang cart */
+.cart-overlay {
+  position: fixed; inset: 0; z-index: 1100;
+  background: rgba(45,31,26,.45); /* ← warna & opasitas overlay cart */
+  backdrop-filter: blur(3px);
+  opacity: 0; pointer-events: none; transition: opacity .3s ease;
+}
+.cart-overlay.open { opacity: 1; pointer-events: all; }
+
+/* Panel sidebar cart */
+.cart-sidebar {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 1200;
+  width: 100%; max-width: 400px; /* ← lebar panel cart */
+  background: var(--white);      /* ← warna background panel cart */
+  display: flex; flex-direction: column;
+  box-shadow: -8px 0 40px rgba(45,31,26,.12);
+  transform: translateX(100%);
+  transition: transform .35s cubic-bezier(.4,0,.2,1);
+}
+.cart-sidebar.open { transform: translateX(0); }
+
+/* Header cart */
+.cart-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--beige); /* ← garis bawah header cart */
+  flex-shrink: 0;
+}
+.cart-title {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--ff-display); font-size: 1.3rem; font-weight: 400;
+}
+.cart-title svg { color: var(--pink-deep); } /* ← warna ikon di judul cart */
+.cart-header-actions { display: flex; align-items: center; gap: 12px; }
+
+/* Tombol "Kosongkan" */
+.cart-clear-btn {
+  background: none; border: none;
+  font-family: var(--ff-body); font-size: .72rem;
+  color: var(--text-light); cursor: pointer;
+  letter-spacing: .04em; padding: 4px 0;
+  border-bottom: 1px solid transparent; transition: var(--transition);
+}
+.cart-clear-btn:hover { color: var(--red, #c0524f); border-bottom-color: currentColor; }
+
+/* Tombol "✕" tutup cart */
+.cart-close-btn {
+  background: var(--beige); /* ← warna tombol tutup cart */
+  border: none; width: 32px; height: 32px;
+  border-radius: 50%; cursor: pointer; font-size: .85rem;
+  color: var(--text-mid); transition: var(--transition);
+  display: flex; align-items: center; justify-content: center;
+}
+.cart-close-btn:hover { background: var(--pink); color: var(--white); }
+
+/* Area daftar item cart (scrollable) */
+.cart-body { flex: 1; overflow-y: auto; padding: 8px 0; }
+.cart-body::-webkit-scrollbar { width: 4px; }
+.cart-body::-webkit-scrollbar-thumb {
+  background: var(--beige-mid); /* ← warna scrollbar cart */
+  border-radius: 4px;
+}
+
+/* State kosong */
+.cart-empty {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; height: 100%; min-height: 300px;
+  color: var(--text-light); text-align: center; padding: 40px;
+}
+.cart-empty svg { opacity: .3; }
+.cart-empty p { font-family: var(--ff-display); font-size: 1.1rem; }
+.cart-empty small { font-size: .82rem; }
+
+/* Baris item di cart */
+.cart-item {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--beige);
+  position: relative; transition: background var(--transition);
+}
+.cart-item:hover { background: rgba(242,196,196,.06); } /* ← highlight item saat hover */
+.cart-item:last-child { border-bottom: none; }
+.cart-item img {
+  width: 64px; height: 64px; /* ← ukuran thumbnail produk di cart */
+  border-radius: 10px; object-fit: cover; flex-shrink: 0;
+  border: 1px solid var(--beige);
+}
+.cart-item-info { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.cart-item-name { font-size: .88rem; font-weight: 500; color: var(--text-dark); line-height: 1.3; }
+.cart-item-cat { font-size: .65rem; text-transform: uppercase; letter-spacing: .1em; color: var(--pink-dark); font-weight: 500; }
+.cart-item-price {
+  font-family: var(--ff-display); font-size: 1rem;
+  color: var(--pink-deep); /* ← warna harga item di cart */
+  margin-top: 4px;
+}
+
+/* Kontrol qty (+/-) */
+.cart-qty-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.qty-btn {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 1.5px solid var(--beige); /* ← border tombol qty */
+  background: var(--white); color: var(--text-dark);
+  font-size: 1rem; cursor: pointer; transition: var(--transition);
+  display: flex; align-items: center; justify-content: center; line-height: 1;
+}
+.qty-btn:hover {
+  border-color: var(--pink-deep); color: var(--pink-deep);
+  background: rgba(242,196,196,.15); /* ← hover tombol qty */
+}
+.qty-num { font-size: .9rem; font-weight: 500; min-width: 20px; text-align: center; color: var(--text-dark); }
+
+/* Tombol hapus item */
+.cart-item-remove {
+  background: none; border: none; font-size: .75rem;
+  color: var(--text-light); cursor: pointer; padding: 4px;
+  flex-shrink: 0; transition: var(--transition); line-height: 1;
+}
+.cart-item-remove:hover { color: #c0524f; } /* ← warna tombol hapus saat hover */
+
+/* Footer cart: area total & checkout */
+.cart-footer {
+  border-top: 1px solid var(--beige);
+  padding: 20px 24px; flex-shrink: 0;
+  background: var(--cream); /* ← warna latar footer cart */
+}
+.cart-summary { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.cart-summary-row { display: flex; justify-content: space-between; font-size: .88rem; color: var(--text-mid); }
+.cart-summary-total {
+  font-size: 1rem; font-weight: 600; color: var(--text-dark);
+  padding-top: 10px;
+  border-top: 1px solid var(--beige); /* ← garis atas baris total */
+  margin-top: 4px;
+}
+/* Banner gratis ongkir */
+.cart-free-ship {
+  font-size: .72rem;
+  color: var(--pink-deep);                  /* ← warna teks banner gratis ongkir */
+  background: rgba(242,196,196,.2);         /* ← background banner gratis ongkir */
+  border-radius: 6px; padding: 6px 10px; text-align: center;
+}
+
+@media (max-width: 480px) {
+  .cart-sidebar { max-width: 100%; } /* ← cart full width di hp kecil */
+}
